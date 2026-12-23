@@ -4,6 +4,7 @@ import ItemCard from './ItemCard.jsx'
 
 function App() {
   const [query, setQuery] = useState('')
+  const [hideClaimed, setHideClaimed] = useState(false)
 
   return (
     <div className="site">
@@ -31,6 +32,8 @@ function App() {
           </div>
           <div className="toolbar">
             <input type="search" aria-label="Search items" placeholder="Search" value={query} onChange={(event) => setQuery(event.target.value)} />
+            <label><input type="checkbox" checked={hideClaimed} onChange={(event) =>
+setHideClaimed(event.target.checked)}/>Hide claimed</label>
           </div>
           <div className="list-head" aria-hidden="true">
             <span>No.</span>
@@ -40,7 +43,7 @@ function App() {
           </div>
 
           <div className="item-list">
-            {items.filter((item) => item.name.includes(query)).map((item) => <ItemCard key={item.id} item={item} />)}
+            {items.filter((item) => !hideClaimed || item.status !== 'claimed').map((item) => <ItemCard key={item.id} item={item} />)}
           </div>
         </section>
       </main>
