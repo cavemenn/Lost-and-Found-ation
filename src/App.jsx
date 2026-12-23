@@ -43,7 +43,7 @@ setHideClaimed(event.target.checked)}/>Hide claimed</label>
           </div>
 
           <div className="item-list">
-            {items.filter((item) => !hideClaimed || item.status !== 'claimed').map((item) => <ItemCard key={item.id} item={item} />)}
+            {items.filter((item) => item.name.toLowerCase().includes(query.toLowerCase()) && (!hideClaimed || item.status !== 'claimed')).map((item) => <ItemCard key={item.id} item={item} />)}
           </div>
         </section>
       </main>
